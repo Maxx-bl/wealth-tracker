@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wealth Tracker — Simulateur 2086</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#6366f1">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+          <polyline points="16 7 22 7 22 13"/>
+        </svg>
+      </div>
+      <span>Wealth Tracker</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-item" href="dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+        </svg>
+        <span>Dashboard</span>
+      </a>
+
+      <div class="nav-section">Outils</div>
+
+      <a class="nav-item active" href="simulateur-2086.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="9" y1="13" x2="15" y2="13"/>
+          <line x1="9" y1="17" x2="15" y2="17"/>
+        </svg>
+        <span>Simulateur 2086</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info" id="logout-btn" title="Déconnexion">
+        <div class="avatar">M</div>
+        <div class="user-details">
+          <div class="user-name">Max</div>
+          <div class="user-email">bl.maxandre@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom Nav (mobile) -->
+  <nav class="bottom-nav">
+    <a class="bottom-nav-item" href="dashboard.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+        <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+      </svg>
+      <span>Dashboard</span>
+    </a>
+    <a class="bottom-nav-item active" href="simulateur-2086.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="9" y1="13" x2="15" y2="13"/>
+        <line x1="9" y1="17" x2="15" y2="17"/>
+      </svg>
+      <span>2086</span>
+    </a>
+    <div class="bottom-nav-item" id="logout-btn">
+      <div class="avatar">M</div>
+      <span>Profil</span>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="page-title">Simulateur Formulaire 2086</div>
+    <div class="page-subtitle">Calcul de la plus-value imposable sur cessions de crypto-actifs (méthode proportionnelle)</div>
+
+    <div class="sim-grid">
+
+      <!-- Formulaire -->
+      <div class="card sim-form">
+        <div class="chart-title">Saisir les données de cession</div>
+
+        <form id="sim-form">
+          <div class="form-group" style="margin-top:16px">
+            <label for="prix-cession">Prix de cession (€)</label>
+            <input type="number" id="prix-cession" placeholder="ex : 5000" min="0" step="0.01" required />
+          </div>
+
+          <div class="form-group">
+            <label for="prix-acquisition">Prix total d'acquisition du portefeuille (€)</label>
+            <input type="number" id="prix-acquisition" placeholder="ex : 12000" min="0" step="0.01" required />
+            <div style="font-size:11px;color:var(--muted);margin-top:4px">Coût total de tous vos achats de crypto (case 3WI)</div>
+          </div>
+
+          <div class="form-group">
+            <label for="valeur-portefeuille">Valeur totale du portefeuille au moment de la cession (€)</label>
+            <input type="number" id="valeur-portefeuille" placeholder="ex : 18500" min="1" step="0.01" required />
+            <div style="font-size:11px;color:var(--muted);margin-top:4px">Valeur marchande de l'ensemble de vos crypto ce jour-là (case 3WJ)</div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:8px">
+            <button type="submit" class="btn-primary" style="margin-top:0">Calculer</button>
+            <button type="button" id="sim-reset" class="btn-primary" style="margin-top:0;background:var(--bg2);border:1px solid var(--border2);color:var(--muted);box-shadow:none">Réinitialiser</button>
+          </div>
+        </form>
+
+        <!-- Résultats -->
+        <div id="sim-results" style="display:none">
+          <div style="margin-top:24px;font-size:13px;font-weight:600;margin-bottom:8px;color:var(--muted)">RÉSULTATS</div>
+          <div class="result-box">
+            <div class="result-row">
+              <span class="label">Fraction cédée du portefeuille</span>
+              <span class="value" id="res-fraction">—</span>
+            </div>
+            <div class="result-row">
+              <span class="label">Coût d'acquisition affecté à la cession</span>
+              <span class="value" id="res-cout-affecte">—</span>
+            </div>
+            <div class="result-row">
+              <span class="label">Plus-value / moins-value imposable</span>
+              <span class="value" id="res-plus-value">—</span>
+            </div>
+            <div class="result-row total">
+              <span class="label">Impôt estimé (PFU 30%)</span>
+              <span class="value" id="res-impot">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explications -->
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="chart-title">Formule utilisée</div>
+          <div style="margin-top:12px;font-size:13px;line-height:1.8;color:var(--muted)">
+            <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px;font-family:monospace;font-size:12px;color:#a8844e;margin-bottom:16px">
+              Plus-value =<br>
+              Prix de cession<br>
+              − ( Prix d'acquisition × Prix de cession / Valeur portefeuille )
+            </div>
+            <p>La méthode proportionnelle s'applique à <strong style="color:var(--text)">toutes les cessions</strong> contre monnaie ayant cours légal (euros, dollars...) ou contre d'autres biens/services.</p>
+            <br>
+            <p>Les échanges crypto/crypto <strong style="color:var(--text)">ne sont pas imposables</strong> mais modifient votre prix d'acquisition global.</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>Cases du formulaire 2086 :</strong><br>
+          3AN → Plus-values imposables (somme annuelle)<br>
+          3BN → Moins-values (ne s'imputent pas sur d'autres revenus)<br>
+          3WI → Total prix d'acquisition<br>
+          3WJ → Valeur totale du portefeuille<br><br>
+          <strong>Rappel :</strong> Le PFU (flat tax) est de <strong>30%</strong> = 12,8% IR + 17,2% prélèvements sociaux. Vous pouvez opter pour le barème progressif si plus avantageux.
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/simulateur2086.js"></script>
+</body>
+</html>

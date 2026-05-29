@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wealth Tracker — Connexion</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="login-page">
+
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+          <polyline points="16 7 22 7 22 13"/>
+        </svg>
+      </div>
+      <h1>Wealth Tracker</h1>
+      <p>Suivez votre patrimoine en temps réel</p>
+    </div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="vous@exemple.com" autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn-primary">Se connecter</button>
+    </form>
+
+    <div style="text-align:center;margin-top:12px">
+      <a href="dashboard.html" style="display:inline-block;width:100%;padding:11px;border:1.5px solid var(--border2);border-radius:10px;color:var(--muted);font-size:14px;font-weight:500;text-align:center;transition:background 0.15s,color 0.15s;text-decoration:none" onmouseover="this.style.background='var(--card2)';this.style.color='var(--text)'" onmouseout="this.style.background='';this.style.color='var(--muted)'">
+        Essayer sans connexion
+      </a>
+    </div>
+
+    <div class="login-footer">
+      Pas encore de compte ? <a href="#">Créer un compte</a>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
